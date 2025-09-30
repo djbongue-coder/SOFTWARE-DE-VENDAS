@@ -1,0 +1,66 @@
+{
+  "name": "agt-sales-pro",
+  "version": "1.0.0",
+  "description": "Software de Vendas AGT - Sistema completo de faturação fiscal para Angola",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux",
+    "dev": "electron . --dev"
+  },
+  "build": {
+    "appId": "com.agtsales.pro",
+    "productName": "AGT Sales Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "node_modules/sqlite3/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "keywords": [
+    "AGT",
+    "Angola",
+    "Faturação",
+    "PDV",
+    "Vendas",
+    "Fiscal"
+  ],
+  "author": "MiniMax Agent",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.6",
+    "moment": "^2.29.4",
+    "qrcode": "^1.5.3",
+    "jspdf": "^2.5.1",
+    "html2canvas": "^1.4.1",
+    "crypto-js": "^4.1.1"
+  }
+}
